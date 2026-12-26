@@ -209,7 +209,11 @@ addEventListener('keydown', e => {
   keys.add(e.code); if (e.code === 'Space' && started && !ended) firing = true; if (e.code === 'Escape') firing = false;
 });
 addEventListener('keyup', e => { keys.delete(e.code); if (e.code === 'Space') firing = false; });
-canvas.addEventListener('pointerdown', e => { if (!started || ended) return; drag = true; moved = false; last = { x: e.clientX, y: e.clientY }; canvas.setPointerCapture?.(e.pointerId); });
+canvas.addEventListener('pointerdown', e => {
+  if (!started || ended) return;
+  drag = true; moved = false; last = { x: e.clientX, y: e.clientY };
+  try { if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId); } catch {}
+});
 canvas.addEventListener('pointermove', e => {
   if (!drag) return; const dx = e.clientX - last.x, dy = e.clientY - last.y;
   if (Math.abs(dx) + Math.abs(dy) > 2) moved = true;
